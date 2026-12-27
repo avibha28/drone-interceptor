@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime telemetry, raw camera frames & Gazebo logs
+logs/
+gz_logs/
+*.tlog
+*.BIN
+
+# LibreOffice / editor temp lock files
+.~lock.*
+*.swp
+.DS_Store
+
+# External neural weights (download separately; see README for AGPL-3.0 upstream link)
+models/detectors/*.onnx
+models/detectors/*.pt

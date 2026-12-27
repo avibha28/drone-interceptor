@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Autonomous Drone Interceptor — Visual LinkedIn Article</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    max-width: 780px;
+    margin: 36px auto;
+    padding: 0 24px;
+    line-height: 1.55;
+    color: #1e293b;
+    background: #ffffff;
+  }
+  .tip {
+    background: #e0f2fe;
+    border-left: 4px solid #0ea5e9;
+    padding: 12px 16px;
+    margin-bottom: 28px;
+    font-size: 13.5px;
+    color: #0c4a6e;
+  }
+  h1 { font-size: 32px; line-height: 1.18; color: #0b1526; margin-bottom: 8px; }
+  .subtitle { font-size: 17px; color: #475569; margin-top: 0; margin-bottom: 24px; }
+  h2 { font-size: 21px; color: #0b1526; margin-top: 34px; margin-bottom: 8px; }
+  p { font-size: 16px; margin: 10px 0; }
+  figure {
+    margin: 16px 0 24px 0;
+    padding: 0;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    display: block;
+  }
+  figcaption {
+    font-size: 12.5px;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 6px;
+    text-align: center;
+  }
+  .drop {
+    font-size: 12px;
+    color: #0369a1;
+    background: #f0f9ff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+  ul { font-size: 16px; padding-left: 22px; margin: 10px 0; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="tip">
+  <strong>Visual-First LinkedIn Article (~300 words • 6 images):</strong>
+  Open in Chrome to preview the full article with every graphic loaded. Copy the text headings &amp; short captions below into LinkedIn's Article editor, and upload each PNG shown directly below each heading (LinkedIn strips local image paths on paste).
+</div>
+
+<h1>Building Better Autonomous Drone Interceptors — Proven in Real Physics First</h1>
+<p class="subtitle">Shortest-path guidance, adaptive optical zoom, 3D Kalman tracking, and zero-PyTorch ONNX vision — benchmarked before touching a single real airframe.</p>
+
+<p>Most interceptor programs burn months fixing software bugs in the air. I built a modular, MAVLink-ready stack in <strong>ArduPilot SITL + Gazebo Jetty</strong> to prove every layer in real physics first.</p>
+
+<h2>1. One Modular Stack, Any Airframe</h2>
+<figure>
+  <img src="fig_architecture_linkedin.png" alt="Autonomous Interceptor System Architecture">
+  <figcaption>Same MAVLink stack moves directly from Gazebo SITL to Pixhawk/Cube + Jetson / Pi 5.</figcaption>
+  <span class="drop">Upload: docs/fig_architecture_linkedin.png</span>
+</figure>
+
+<h2>2. Shortest-Path Results (Identical 3D Target)</h2>
+<p>Benchmarked against a sim-clock-synced <strong>4.5 m/s crossing target</strong> with a ±2 m vertical wave (9 m/s interceptor cap).</p>
+<figure>
+  <img src="benchmark_table_linkedin.png" alt="Verified 3D Intercept Benchmark Table">
+  <figcaption>Shortest-Path Lead is 2.3× faster and 56.5% shorter than Pure Pursuit — 1.013 straightness.</figcaption>
+  <span class="drop">Upload: docs/benchmark_table_linkedin.png</span>
+</figure>
+
+<figure>
+  <img src="../logs/benchmark_shortest_path/shortest_path_benchmark.png" alt="4-Panel 3D Shortest-Path Benchmark">
+  <figcaption>Black line (Lead) flies straight to intercept (|Ω| → 0.014 rad/s). Red (Pure Pursuit) overshoots into a tail chase.</figcaption>
+  <span class="drop">Upload: logs/benchmark_shortest_path/shortest_path_benchmark.png</span>
+</figure>
+
+<h2>3. Camera-Only Tracking: Adaptive Optical Zoom</h2>
+<p>Zooming from <strong>2.8× far → 1.0× close</strong> solved both long-range acquisition and close-range crossing lock.</p>
+<figure>
+  <img src="fig_adaptive_zoom_pair.png" alt="Adaptive Optical Zoom Side-by-Side">
+  <figcaption>Lock rate jumped from 59.2% → 93.5%; intercept time dropped 14.04 s → 11.29 s.</figcaption>
+  <span class="drop">Upload: docs/fig_adaptive_zoom_pair.png</span>
+</figure>
+
+<h2>4. Matching Ground-Truth PN With Camera Pixels Alone</h2>
+<figure>
+  <img src="../logs/benchmark_adaptive_onnx/benchmark_adaptive_3d.png" alt="Camera-Only Kalman PN vs Ground-Truth PN">
+  <figcaption>Camera-only vision_kf_pn (orange) overlays ground-truth PN (blue) from 39 m down to 12 m — and coasts through multi-second blackouts.</figcaption>
+  <span class="drop">Upload: logs/benchmark_adaptive_onnx/benchmark_adaptive_3d.png</span>
+</figure>
+
+<h2>5. Catching Real Failure Modes Before Flight Test</h2>
+<p>Zero-PyTorch <strong>YOLOv11n ONNX (11 MB)</strong> via OpenCV DNN — stress-tested until false positives couldn't hijack flight control.</p>
+<figure>
+  <img src="fig_safety_before_after.png" alt="Before and After ONNX False Positive Guardrails">
+  <figcaption>Low-confidence horizon false box caused a 132 m diversion; box filters + 2-frame lock + progressive altitude floor fixed it.</figcaption>
+  <span class="drop">Upload: docs/fig_safety_before_after.png</span>
+</figure>
+
+<h2>Let’s Build Together</h2>
+<p>Whether you are tackling <strong>multirotor, fast FPV, fixed-wing, or low-altitude clutter targets</strong> — I partner with aerospace, C-UAS, and robotics teams to turn simulation PoCs into flight-ready interceptors:</p>
+<ul>
+  <li><strong>Custom SITL PoCs</strong> benchmarked on your exact target profile</li>
+  <li><strong>Edge perception &amp; range fusion</strong> (fine-tuned ONNX/YOLO, stereo, radar, LiDAR)</li>
+  <li><strong>HITL &amp; flight readiness</strong> on Pixhawk/Cube + Jetson / Pi 5</li>
+</ul>
+<p><strong>Send me a DM or comment below</strong> — happy to share the full 14-slide architecture deck and explore a collaboration.</p>
+
+<p>#AutonomousSystems #DroneTech #CounterUAS #UAV #ArduPilot #Gazebo #ComputerVision #Robotics #EdgeAI</p>
+
+</body>
+</html>
